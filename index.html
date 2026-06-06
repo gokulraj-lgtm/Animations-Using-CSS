@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animations Using CSS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">CSS Animation Playground</span>
+        <h1>Animations Using CSS</h1>
+        <p>Explore a collection of pure CSS animations: hover effects, motion, color shifts, and transforms.</p>
+      </div>
+      <div class="hero-preview">
+        <div class="preview-square pulse"></div>
+        <div class="hero-orb">
+          <div class="hero-ring"></div>
+          <div class="hero-core"></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="grid">
+        <article class="card">
+          <h2>Bouncing Ball</h2>
+          <p>A smooth continuous bounce animation using <code>@keyframes</code> and transform.</p>
+          <div class="demo-box">
+            <div class="ball bounce"></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Sliding Boxes</h2>
+          <p>Animated boxes that slide in with a staggered easing effect.</p>
+          <div class="demo-box horizontal-stack">
+            <div class="box slide delay-0"></div>
+            <div class="box slide delay-1"></div>
+            <div class="box slide delay-2"></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Neon Text Glow</h2>
+          <p>Animated neon glow effect using text-shadow and opacity fades.</p>
+          <div class="demo-box text-demo">
+            <h3 class="neon-title">Glow</h3>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Hover Button</h2>
+          <p>Button hover animation with scaling and background transition.</p>
+          <div class="demo-box button-wrapper">
+            <button class="animated-button">Hover me</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Spinning Orb</h2>
+          <p>A luminous orb with layered ring animation and depth glow.</p>
+          <div class="demo-box orb-demo">
+            <div class="orb">
+              <span class="orb-ring"></span>
+              <span class="orb-ring orb-ring--wide"></span>
+              <span class="orb-core"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Glass Panel Hover</h2>
+          <p>A floating glass card with lift, blur, and soft lighting.</p>
+          <div class="demo-box panel-demo">
+            <div class="floating-card">
+              <strong>3D tilt</strong>
+              <p>Hover for motion</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Tap Key Game</h2>
+          <p>Press any key to see the game react instantly and boost your score.</p>
+          <div class="demo-box key-game">
+            <div class="key-display">
+              <span class="key-label">Tap any key</span>
+              <div class="key-hit" id="keyHit">—</div>
+            </div>
+            <div class="scoreboard">
+              <span>Score</span>
+              <strong id="keyScore">0</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card full-width">
+        <h2>Color Shift Background</h2>
+        <p>A full-width section with a smooth, looping background gradient animation.</p>
+        <div class="gradient-panel"></div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const keyHit = document.getElementById('keyHit');
+    const keyScore = document.getElementById('keyScore');
+    const keyLabel = document.querySelector('.key-label');
+    let score = 0;
+
+    window.addEventListener('keydown', (event) => {
+      const keyName = event.key === ' ' ? 'Space' : event.key;
+      keyHit.textContent = keyName.length === 1 ? keyName.toUpperCase() : keyName;
+      keyLabel.textContent = 'Last key pressed';
+      score += 1;
+      keyScore.textContent = score;
+      keyHit.classList.add('hit');
+
+      clearTimeout(window._keyHitTimeout);
+      window._keyHitTimeout = setTimeout(() => {
+        keyHit.classList.remove('hit');
+      }, 150);
+    });
+
+    window.addEventListener('blur', () => {
+      keyHit.classList.remove('hit');
+    });
+  </script>
+</body>
+</html>
